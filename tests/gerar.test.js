@@ -1,0 +1,62 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
+import { montarPptx, fitSize, dataExtenso } from '../src/lib/pptx.js'
+import { dividirLetra, acharDuplicada } from '../src/lib/split.js'
+
+const seed = JSON.parse(readFileSync(new URL('../src/data/seed.json', import.meta.url)))
+const capa = 'data:image/png;base64,' + readFileSync(new URL('../public/capa.png', import.meta.url)).toString('base64')
+
+test('dataExtenso', () => assert.equal(dataExtenso('2026-10-10'), 'SÁBADO, 10 DE OUTUBRO DE 2026'))
+
+test('fitSize reduz fonte para texto longo e mantém para curto', () => {
+  assert.equal(fitSize('AMÉM.', 44), 44)
+  assert.ok(fitSize('X '.repeat(400), 44) < 44)
+})
+
+test('dividirLetra: estrofes viram slides em caixa alta', () => {
+  const r = dividirLetra('Ide por todo\no universo\n\nEu vim salvar')
+  assert.deepEqual(r, ['IDE POR TODO O UNIVERSO', 'EU VIM SALVAR'])
+  assert.ok(dividirLetra(('linha longa de teste\n').repeat(30)).every((s) => s.length <= 260))
+})
+
+test('acharDuplicada por título ou começo da letra', () => {
+  const ac = [{ title: 'Ide por todo o universo', slides: ['IDE POR TODO O UNIVERSO MEU REINO ANUNCIAR DIZEI A TODOS OS POVOS'] }]
+  assert.ok(acharDuplicada(ac, 'IDE  por todo o Universo!', []))
+  assert.ok(acharDuplicada(ac, 'outro', ['Ide por todo o universo, meu reino anunciar. Dizei a todos os povos']))
+  assert.equal(acharDuplicada(ac, 'nada a ver', ['abc']), undefined)
+})
+
+test('missa completa do modelo gera o pptx esperado', async () => {
+  const partes = seed.parts.map((p) => ({ id: p.id, itens: seed.items.filter((i) => i.part === p.id) }))
+  const pptx = montarPptx({ data: '2026-10-10', capa, partes })
+  const esperado = 1 + partes.filter((p) => p.itens.length).length + seed.items.reduce((n, i) => n + i.slides.length, 0)
+  assert.equal(pptx.slides.length, esperado)
+  const buf = await pptx.write({ outputType: 'nodebuffer' })
+  mkdirSync(new URL('../.out/', import.meta.url), { recursive: true })
+  writeFileSync(new URL('../.out/teste.pptx', import.meta.url), buf)
+  assert.ok(buf.length > 20000)
+})
+
+import { buscarMusicas } from '../src/lib/split.js'
+import { extrairLetraHtml } from '../supabase/functions/buscar-letra/parse.js'
+
+test('buscarMusicas acha por título e por estrofe, ignora já escolhidas', () => {
+  const ac = seed.items
+  assert.equal(buscarMusicas(ac, 'ide por todo')[0].musica.id, 'ide-por-todo-o-universo')
+  const porLetra = buscarMusicas(ac, 'convite do rei prova')
+  assert.equal(porLetra[0].musica.id, 'um-rei-fez-um-banquete')
+  assert.ok(porLetra[0].trecho.includes('CONVITE'))
+  assert.equal(buscarMusicas(ac, 'ide por todo', ['ide-por-todo-o-universo']).length, 0)
+  assert.deepEqual(buscarMusicas(ac, '   '), [])
+})
+
+test('extrairLetraHtml lê estrofes e título de uma página de letra', () => {
+  const html = `<html><head><meta property="og:title" content="Ide por Todo o Universo - Padre Zezinho - LETRAS.MUS.BR"><script>var x="<p>a<br>b</p>"</script></head>
+  <body><nav><p>menu<br>menu</p></nav><div class="lyric-original"><p>Ide por todo o universo<br/>Meu reino anunciar<br/>Dizei a todos os povos</p>
+  <p>Quero que todos conhe&ccedil;am<br>A luz da verdade &amp; paz</p></div></body></html>`
+  const r = extrairLetraHtml(html)
+  assert.equal(r.titulo, 'Ide por Todo o Universo - Padre Zezinho')
+  assert.equal(r.letra.split('\n\n').length, 2)
+  assert.ok(r.letra.includes('Meu reino anunciar') && r.letra.includes('verdade & paz') && !r.letra.includes('menu'))
+})

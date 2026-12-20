@@ -1,0 +1,310 @@
+{
+ "parts": [
+  {
+   "id": "capa",
+   "name": "Capa e boas-vindas"
+  },
+  {
+   "id": "inicio",
+   "name": "Oração inicial"
+  },
+  {
+   "id": "entrada",
+   "name": "Entrada"
+  },
+  {
+   "id": "perdao",
+   "name": "Ato penitencial"
+  },
+  {
+   "id": "gloria",
+   "name": "Glória"
+  },
+  {
+   "id": "salmo",
+   "name": "Salmo"
+  },
+  {
+   "id": "aclamacao",
+   "name": "Aclamação ao Evangelho"
+  },
+  {
+   "id": "preces",
+   "name": "Preces"
+  },
+  {
+   "id": "ofertorio",
+   "name": "Ofertório"
+  },
+  {
+   "id": "prefacio",
+   "name": "Prefácio"
+  },
+  {
+   "id": "santo",
+   "name": "Santo"
+  },
+  {
+   "id": "eucaristia",
+   "name": "Oração eucarística"
+  },
+  {
+   "id": "cordeiro",
+   "name": "Cordeiro e comunhão"
+  },
+  {
+   "id": "comunhao",
+   "name": "Comunhão"
+  },
+  {
+   "id": "final",
+   "name": "Canto final"
+  },
+  {
+   "id": "encerramento",
+   "name": "Encerramento"
+  }
+ ],
+ "items": [
+  {
+   "id": "oracao-vocacional-paulo-vi",
+   "part": "inicio",
+   "title": "Oração vocacional de São Paulo VI",
+   "kind": "oracao",
+   "fixed": true,
+   "slides": [
+    "JESUS, MESTRE DIVINO, QUE CHAMASTES OS APÓSTOLOS PARA VOS SEGUIREM, CONTINUAI A PASSAR PELOS NOSSOS CAMINHOS, PELAS NOSSAS FAMÍLIAS, PELAS NOSSAS ESCOLAS.",
+    "E CONTINUAI A REPETIR O CONVITE A MUITOS DE NOSSOS JOVENS. DAI CORAGEM ÀS PESSOAS CONVIDADAS, DAI FORÇAS PARA QUE VOS SEJAM FIÉIS COMO APÓSTOLOS LEIGOS,",
+    "COMO DIÁCONOS, PADRES E BISPOS, COMO RELIGIOSOS E RELIGIOSAS PARA O BEM DO POVO DE DEUS E DE TODA A HUMANIDADE. AMÉM!"
+   ]
+  },
+  {
+   "id": "em-coro-a-deus-louvemos",
+   "part": "entrada",
+   "title": "Em coro a Deus louvemos",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "EM CORO A DEUS LOUVEMOS, ETERNO É SEU AMOR! POIS DEUS É ADMIRÁVEL, ETERNO É SEU AMOR!",
+    "POR NÓS FEZ MARAVILHAS, LOUVEMOS O SENHOR!",
+    "CRIOU O CÉU E A TERRA, ETERNO É SEU AMOR! CRIOU O SOL E A LUA, ETERNO É SEU AMOR!",
+    "FEZ ÁGUAS, NUVENS, CHUVAS, ETERNO É SEU AMOR! FEZ PEDRAS, TERRAS, MONTES, ETERNO É SEU AMOR!",
+    "DISTRIBUIU A VIDA, ETERNO É SEU AMOR! NA PLANTA, PEIXE E AVE, ETERNO É SEU AMOR!",
+    "E FEZ À SUA IMAGEM, ETERNO É SEU AMOR! O HOMEM LIVRE E FORTE, ETERNO É SEU AMOR!",
+    "NA HISTÓRIA QUE FAZEMOS, ETERNO É SEU AMOR! DEUS VAI À NOSSA FRENTE, ETERNO É SEU AMOR!"
+   ]
+  },
+  {
+   "id": "kyrie-senhor-que-viestes",
+   "part": "perdao",
+   "title": "Senhor, que viestes procurar (Kyrie)",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "SENHOR, QUE VIESTES PROCURAR QUEM ESTAVA PERDIDO, TENDE PIEDADE DE NÓS.",
+    "KYRIE, KYRIE, KYRIE ELEISON.",
+    "CRISTO, VIESTES DAR A VIDA EM RESGATE DE MUITOS, TENDE PIEDADE DE NÓS.",
+    "CHRISTE, CHRISTE, CHRISTE ELEISON.",
+    "SENHOR, QUE CONGREGAIS NA UNIDADE OS VOSSOS FILHOS DISPERSOS, TENDE PIEDADE DE NÓS.",
+    "KYRIE, KYRIE, KYRIE ELEISON."
+   ]
+  },
+  {
+   "id": "gloria-a-deus-nas-alturas",
+   "part": "gloria",
+   "title": "Glória a Deus nas alturas",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "GLÓÓÓÓÓRIA A DEUS NAS ALTURAS E PAZ NA TERRA AOS HOMENS POR ELE AMAAADOS AOS HOMENS POR ELE AMAAADOS!",
+    "SENHOR DEUS REI DOS CÉÉÉUS DEUS PAAAII TODO PODEROOOSO NÓS VOS LOUVAMOS NÓS VOS BENDIZEMOS",
+    "NÓS VOS ADORAAAMOS NÓS VOS GLORIFICAMOS NÓS VOS DAMOS GRAÇAS POR VOOOOSSA IMENSA GLÓÓÓRIA",
+    "SEEEENHOR JESUS CRIIISTO FIIIILHO UNIGÊNITO SENHOR DEUS CORDEIRO DE DEUS FILHO DE DEUS PAAAAI",
+    "VÓS QUE TIRAAAIS O PECADO DO MUNDO TENDE PIEDADE DE NÓÓÓS VÓS QUE TIRAIS O PECADO DO MUUUUNDO ACOLHEI A NOSSA SÚÚÚPLICA",
+    "VÓS QUE ESTAIS À DIREITA DO PAI TENDE PIEDADE DE NÓÓÓS SÓ VÓS SOIS O SANTO SÓ VÓS O SENHOR",
+    "SÓ VÓÓÓÓS O ALTÍÍÍSSIMO JESUS CRISTO COM O ESPÍÍÍRITO SANTO NA GLÓRIA DE DEUS PAI AMÉM!"
+   ]
+  },
+  {
+   "id": "salmo-na-casa-do-senhor",
+   "part": "salmo",
+   "title": "Salmo 22 · Na casa do Senhor habitarei",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "NA CASA DO SENHOR HABITAREI, ETERNAMENTE. NA CASA DO SENHOR HABITAREI, ETERNAMENTE.",
+    "O SENHOR É O PASTOR QUE ME CONDUZ: NÃO ME FALTA COISA ALGUMA. PELOS PRADOS E CAMPINAS VERDEJANTES ELE ME LEVA A DESCANSAR.",
+    "PARA AS ÁGUAS REPOUSANTES ME ENCAMINHA, E RESTAURA AS MINHAS FORÇAS.",
+    "ELE ME GUIA NO CAMINHO MAIS SEGURO, PELA HONRA DO SEU NOME. MESMO QUE EU PASSE PELO VALE TENEBROSO, NENHUM MAL EU TEMEREI;",
+    "ESTAIS COMIGO COM BASTÃO E COM CAJADO; ELES ME DÃO A SEGURANÇA!",
+    "PREPARAIS À MINHA FRENTE UMA MESA, BEM À VISTA DO INIMIGO; E COM ÓLEO VÓS UNGIS MINHA CABEÇA; O MEU CÁLICE TRANSBORDA.",
+    "FELICIDADE E TODO BEM HÃO DE SEGUIR-ME POR TODA A MINHA VIDA; E NA CASA DO SENHOR, HABITAREI PELOS TEMPOS INFINITOS."
+   ]
+  },
+  {
+   "id": "aleluia-que-o-pai",
+   "part": "aclamacao",
+   "title": "Aleluia · Que o Pai do Senhor Jesus",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "AAAAAALELUIA, ALELUIA, ALELUUUIA.",
+    "QUE O PAI DO SENHOR JESUS CRISTO VOS DÊ DO SABER O ESPÍRITO, CONHEÇAMOS ASSIM A ESPERANÇA QUAL NOS CHAMOU COMO HERANÇA!"
+   ]
+  },
+  {
+   "id": "ouvi-senhor-o-vosso-povo",
+   "part": "preces",
+   "title": "Ouvi, Senhor, o vosso povo",
+   "kind": "resposta",
+   "fixed": true,
+   "slides": [
+    "OUVI, SENHOR, O VOSSO POVO."
+   ]
+  },
+  {
+   "id": "oracao-vocacional-2",
+   "part": "preces",
+   "title": "Oração vocacional (texto corrido)",
+   "kind": "oracao",
+   "fixed": false,
+   "slides": [
+    "ORAÇÃO VOCACIONAL Jesus, Mestre Divino, que chamastes os apóstolos para vos seguirem, continuai a passar pelos nossos caminhos, pelas nossas famílias, pelas nossas escolas, e continuai a repetir o convite a muitos de nossos jovens. A",
+    "Dai coragem às pessoas convidadas. Dai forças para que vos sejam fiéis como apóstolos, leigos, como diáconos, padres e bispos, como religiosos e religiosas, para o bem do povo de Deus e de toda humanidade. Amém. A"
+   ]
+  },
+  {
+   "id": "oferta-pai-santo",
+   "part": "ofertorio",
+   "title": "Oração de oferta · Pai Santo",
+   "kind": "oracao",
+   "fixed": false,
+   "slides": [
+    "PAI SANTO, CONTEMPLANDO JESUS CRISTO, VOSSO FILHO BEM-AMADO QUE SE ENTREGOU POR NÓS NA CRUZ, E TOCADO PELO AMOR QUE O ESPÍRITO SANTO DERRAMA EM NÓS, MANIFESTO, COM ESTA CONTRIBUIÇÃO,",
+    "MINHA PERTENÇA À IGREJA, SENDO SOLIDÁRIO COM SUA MISSÃO E COM OS MAIS NECESSITADOS. DE TODO O CORAÇÃO, Ó PAI, CONTRIBUO COM O QUE POSSO: RECEBEI, Ó SENHOR, O MEU DÍZIMO. AMÉM!"
+   ]
+  },
+  {
+   "id": "no-teu-altar-senhor",
+   "part": "ofertorio",
+   "title": "No teu altar, Senhor",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "NO TEU ALTAR, SENHOR, COLOCO A MINHA VIDA EM ORAÇÃO.",
+    "A ALEGRIA DE TE AMAR E SER AMADO, QUERO EM TUAS MÃOS DEPOSITAR.",
+    "O DESEJO DE SER BOM E GENEROSO, FAZ-ME VIVER COM MAIS AMOR.",
+    "OS AMIGOS QUE ME DESTE E QUE SÃO TEUS: TUDO ENTREGO A TI, SENHOR."
+   ]
+  },
+  {
+   "id": "prefacio-respostas",
+   "part": "prefacio",
+   "title": "Respostas do prefácio",
+   "kind": "resposta",
+   "fixed": true,
+   "slides": [
+    "ELE ESTÁ NO MEIO DE NÓS.",
+    "",
+    "O NOSSO CORAÇÃO ESTÁ EM DEUS.",
+    "",
+    "É NOSSO DEVER E NOSSA SALVAÇÃO."
+   ]
+  },
+  {
+   "id": "santo-senhor-deus-do-universo",
+   "part": "santo",
+   "title": "Santo, Santo, Santo",
+   "kind": "letra",
+   "fixed": true,
+   "slides": [
+    "SANTO, SANTO, SANTO SENHOR DEUS DO UNIVERSO O CÉU E A TERRA PROCLAMAM A VOSSA GLÓRIA",
+    "HOSANA NAS ALTURAS, HOSANA HOSANA NAS ALTURAS, HOSANA",
+    "BENDITO AQUELE QUE VEM EM NOME DO SENHOR BENDITO AQUELE QUE VEM EM NOME DO SENHOR"
+   ]
+  },
+  {
+   "id": "doxologia-respostas",
+   "part": "eucaristia",
+   "title": "Respostas da oração eucarística",
+   "kind": "resposta",
+   "fixed": true,
+   "slides": [
+    "ENVIAI O VOSSO ESPÍRITO SANTO!",
+    "",
+    "ANUNCIAMOS, SENHOR, A VOSSA MORTE E PROCLAMAMOS A VOSSA RESSURREIÇÃO. VINDE, SENHOR JESUS!",
+    "",
+    "ACEITAI, Ó SENHOR, A NOSSA OFERTA!",
+    "",
+    "O ESPÍRITO NOS UNA NUM SÓ CORPO!",
+    "",
+    "LEMBRAI-VOS, Ó PAI, DA VOSSA IGREJA!",
+    "",
+    "CONCEDEI-LHES O SENHOR A LUZ ETERNA.",
+    "",
+    "AMÉM.",
+    "",
+    "VOSSO É O REINO, O PODER E A GLÓRIA PARA SEMPRE",
+    "",
+    "AMÉM.",
+    "",
+    "O AMOR DE CRISTO NOS UNIU."
+   ]
+  },
+  {
+   "id": "cordeiro-de-deus",
+   "part": "cordeiro",
+   "title": "Cordeiro de Deus",
+   "kind": "letra",
+   "fixed": true,
+   "slides": [
+    "CORDEIRO DE DEUS QUE TIRAIS O PECADO DO MUNDO TENDE PIEDADE, PIEDADE DE NÓS",
+    "CORDEIRO DE DEUS QUE TIRAIS O PECADO DO MUNDO TENDE PIEDADE, PIEDADE DE NÓS",
+    "CORDEIRO DE DEUS QUE TIRAIS O PECADO DO MUNDO DAI-NOS A PAZ, A VOSSA PAZ"
+   ]
+  },
+  {
+   "id": "senhor-eu-nao-sou-digno",
+   "part": "cordeiro",
+   "title": "Senhor, eu não sou digno",
+   "kind": "resposta",
+   "fixed": true,
+   "slides": [
+    "SENHOR, EU NÃO SOU DIGNO(A) DE QUE ENTREIS EM MINHA MORADA, MAS DIZEI UMA PALAVRA E SEREI SALVO(A)"
+   ]
+  },
+  {
+   "id": "um-rei-fez-um-banquete",
+   "part": "comunhao",
+   "title": "Um rei fez um grande banquete",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "UM REI FEZ UM GRANDE BANQUETE O POVO JÁ FOI CONVIDADO A MESA JÁ ESTÁ PREPARADA JÁ FOI O CORDEIRO IMOLADO",
+    "O CONVITE DO REI PROVA SEU AMOR VER-NOS TODOS REUNIDOS À SUA MESA",
+    "A ASSEMBLEIA REUNIDA NESTA EUCARISTIA VEM CANTAR OS LOUVORES DO SENHOR",
+    "ESTE REI, QUE É JESUS, QUER-NOS BEM FELIZES MAS NINGUÉM EXCLUÍDO DE SUA MESA",
+    "NÃO QUERIAM ENTRAR, MUITOS CONVIDADOS COM AMOR FOI CHAMAR, OS MAIS HUMILDES",
+    "SE O CONVITE NEGARMOS, NÃO PARTICIPANDO COMO O REINO DE DEUS HÁ DE CHEGAR?"
+   ]
+  },
+  {
+   "id": "ide-por-todo-o-universo",
+   "part": "final",
+   "title": "Ide por todo o universo",
+   "kind": "letra",
+   "fixed": false,
+   "slides": [
+    "IDE POR TODO O UNIVERSO MEU REINO ANUNCIAR. DIZEI A TODOS OS POVOS QUE EU VIM PRA SALVAR.",
+    "QUERO QUE TODOS CONHEÇAM A LUZ DA VERDADE, POSSAM TRILHAR OS CAMINHOS DA FELICIDADE.",
+    "IDE ANUNCIAR MINHA PAZ, IDE SEM OLHAR PARA TRÁS. ESTAREI CONVOSCO E SEREI VOSSA LUZ NA MISSÃO! (BIS)",
+    "VÓS SOIS OS MEUS MENSAGEIROS E MEUS MISSIONÁRIOS. IDE SALVAR O MEU POVO DE TANTOS CALVÁRIOS.",
+    "MINHA VERDADE LIBERTA E A VIDA PROMOVE, MEU EVANGELHO ILUMINA E AS TREVAS REMOVE.",
+    "IDE ANUNCIAR MINHA PAZ, IDE SEM OLHAR PARA TRÁS. ESTAREI CONVOSCO E SEREI VOSSA LUZ NA MISSÃO! (BIS)",
+    "EU ANUNCIEI O MEU REINO NA CRUZ E NO TEMPLO, DEI MINHA VIDA POR TODOS, DEIXEI MEU EXEMPLO.",
+    "QUEM POR AMOR DER A VIDA, SERÁ MEU AMIGO E NA RIQUEZA DO PAI TERÁ PARTE COMIGO!",
+    "IDE ANUNCIAR MINHA PAZ, IDE SEM OLHAR PARA TRÁS. ESTAREI CONVOSCO E SEREI VOSSA LUZ NA MISSÃO! (BIS)"
+   ]
+  }
+ ]
+}
