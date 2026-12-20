@@ -29,7 +29,7 @@ function missaInicial() {
   const base = {
     data, paroquia: paroquiasBase[0].id, cor: l.cor, subtitulo: l.nome, corManual: false, subManual: false,
     selecao: selecaoPadrao(), encerramento: '', logos: {}, extras: [],
-    eucaristia: { modo: 'oracao', id: 'oe-ii', texto: '', fim: true },
+    eucaristia: { modo: 'oracao', id: 'oe-ii', texto: '', fim: true }, apos: {},
   }
   try { return { ...base, ...JSON.parse(localStorage.getItem(LS_MISSA) || localStorage.getItem('missa.atual.v1') || '{}') } } catch { return base }
 }
@@ -97,11 +97,20 @@ function itensEucaristia(missa, porId) {
   return [...corpo, ...(e.fim ? [porId['oe-fim']] : [])].filter((i) => i && i.slides.length)
 }
 
+// Músicas/orações extras que a pessoa põe logo depois de uma parte (missa de velas, bênçãos, etc.).
+function itensApos(missa, porId, parte) {
+  const a = missa.apos?.[parte]
+  if (!a?.on) return []
+  const txt = deParagrafos(a.texto || '')
+  return [...(a.ids || []).map((id) => porId[id]).filter(Boolean), ...(txt.length ? [{ kind: 'oracao', slides: txt }] : [])]
+}
+
 function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia, logo, partes }) {
   const [gerando, setGerando] = useState(false)
   const setIds = (parte, ids) => setMissa((m) => ({ ...m, selecao: { ...m.selecao, [parte]: ids } }))
   const itens = (p) => (p.id === 'eucaristia' ? itensEucaristia(missa, porId) : (missa.selecao[p.id] || []).map((id) => porId[id]).filter(Boolean))
-  const total = 1 + partes.reduce((n, p) => { const it = itens(p); return n + (it.length ? 1 : 0) + it.reduce((k, i) => k + i.slides.length, 0) }, 0)
+  const blocos = partes.flatMap((p) => [{ id: p.id, itens: itens(p) }, { id: `apos-${p.id}`, itens: itensApos(missa, porId, p.id) }])
+  const total = 1 + blocos.reduce((n, b) => n + (b.itens.length ? 1 : 0) + b.itens.reduce((k, i) => k + i.slides.length, 0), 0)
 
   const mudaData = (data) => {
     if (!data) return
@@ -115,7 +124,7 @@ function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia,
     try {
       await baixarPptx({
         data: missa.data, capa: logo, cor: (CORES[missa.cor] ?? CORES.verde).hex, subtitulo: missa.subtitulo,
-        encerramento: missa.encerramento || undefined, partes: partes.map((p) => ({ id: p.id, itens: itens(p) })),
+        encerramento: missa.encerramento || undefined, partes: blocos,
       }, `Missa ${missa.data}.pptx`)
     } finally { setGerando(false) }
   }
@@ -167,7 +176,12 @@ function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia,
       </section>
 
       {semCapaEFim(partes).map((p) => {
-        if (p.id === 'eucaristia') return <Eucaristia key={p.id} missa={missa} setMissa={setMissa} acervo={acervo} />
+        if (p.id === 'eucaristia') return (
+          <div key={p.id} className="grupo">
+            <Eucaristia missa={missa} setMissa={setMissa} acervo={acervo} />
+            <section className="painel apos-solto"><AposParte {...{ parte: p, missa, setMissa, porId, acervo, abrirNova }} /></section>
+          </div>
+        )
         const ids = missa.selecao[p.id] || []
         const mover = (i, d) => { const n = [...ids]; [n[i], n[i + d]] = [n[i + d], n[i]]; setIds(p.id, n) }
         return (
@@ -197,6 +211,7 @@ function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia,
               })}
             </ul>
             <Busca acervo={acervo} excluir={ids} onEscolher={(id) => setIds(p.id, [...ids, id])} onNova={(t) => abrirNova(p.id, t)} />
+            <AposParte {...{ parte: p, missa, setMissa, porId, acervo, abrirNova }} />
           </section>
         )
       })}
@@ -211,6 +226,36 @@ function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia,
         {missa.encerramento && <img className="miniatura" src={missa.encerramento} alt="Imagem de encerramento" />}
       </section>
     </>
+  )
+}
+
+function AposParte({ parte, missa, setMissa, porId, acervo, abrirNova }) {
+  const a = missa.apos?.[parte.id] ?? { on: false, ids: [], texto: '' }
+  const set = (p) => setMissa((m) => ({ ...m, apos: { ...m.apos, [parte.id]: { ...a, ...p } } }))
+  return (
+    <div className="apos">
+      <label className="opcao">
+        <input type="checkbox" checked={a.on} onChange={(e) => set({ on: e.target.checked })} />
+        Há alguma oração ou música depois de “{parte.name}”?
+      </label>
+      {a.on && (
+        <div className="recuo">
+          {a.ids.length > 0 && (
+            <ul className="lista">
+              {a.ids.map((id) => porId[id] && (
+                <li key={id}><span className="titulo">{porId[id].title}</span>
+                  <span className="meta">{porId[id].slides.length} slides</span>
+                  <div className="acoes"><button aria-label={`Tirar ${porId[id].title}`} onClick={() => set({ ids: a.ids.filter((x) => x !== id) })}>Tirar</button></div></li>
+              ))}
+            </ul>
+          )}
+          <Busca acervo={acervo} excluir={a.ids} onEscolher={(id) => set({ ids: [...a.ids, id] })} onNova={(t) => abrirNova(parte.id, t)} />
+          <label>Ou escreva uma oração ou texto <span className="nota">(cada parágrafo vira um slide)</span>
+            <textarea rows={3} value={a.texto} onChange={(e) => set({ texto: e.target.value })} />
+          </label>
+        </div>
+      )}
+    </div>
   )
 }
 

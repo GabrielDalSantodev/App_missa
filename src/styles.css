@@ -176,3 +176,8 @@ button, summary, .cor, .opcao { min-height: 2.5rem; }
 .slide figcaption { position: absolute; top: 3px; left: 6px; font-size: .7rem; color: #8b93a7; }
 .slide p { white-space: pre-line; margin: 0; padding: 0 5%; color: #fff; font-weight: 700; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
 .slide .preto { font-size: .8rem; font-weight: 400; color: #6b7388; }
+
+/* oração depois de cada parte */
+.apos { border-top: 1px dashed var(--linha); margin-top: .9rem; padding-top: .7rem; display: grid; gap: .6rem; }
+.grupo { display: grid; gap: 1rem; }
+.apos-solto { padding-block: .8rem; }
