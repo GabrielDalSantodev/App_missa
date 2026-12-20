@@ -5,7 +5,7 @@ import { montarPptx, fitSize, dataExtenso } from '../src/lib/pptx.js'
 import { dividirLetra, acharDuplicada } from '../src/lib/split.js'
 
 const seed = JSON.parse(readFileSync(new URL('../src/data/seed.json', import.meta.url)))
-const capa = 'data:image/png;base64,' + readFileSync(new URL('../public/capa.png', import.meta.url)).toString('base64')
+const capa = 'data:image/png;base64,' + readFileSync(new URL('../public/brasao.png', import.meta.url)).toString('base64')
 
 test('dataExtenso', () => assert.equal(dataExtenso('2026-10-10'), 'SÁBADO, 10 DE OUTUBRO DE 2026'))
 
@@ -30,7 +30,7 @@ test('acharDuplicada por título ou começo da letra', () => {
 test('missa completa do modelo gera o pptx esperado', async () => {
   const padrao = seed.items.filter((i) => i.padrao)
   const partes = seed.parts.map((p) => ({ id: p.id, itens: padrao.filter((i) => i.part === p.id) }))
-  const pptx = montarPptx({ data: '2026-10-10', capa, partes })
+  const pptx = montarPptx({ data: '2026-10-10', capa, cor: '009242', subtitulo: '28º Domingo do Tempo Comum', partes })
   const esperado = 1 + partes.filter((p) => p.itens.length).length + padrao.reduce((n, i) => n + i.slides.length, 0)
   assert.equal(pptx.slides.length, esperado)
   const buf = await pptx.write({ outputType: 'nodebuffer' })

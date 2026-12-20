@@ -5,3 +5,4 @@
 - Dados: `src/lib/store.js` (Supabase se `.env`, senão localStorage); seed do modelo em `src/data/seed.json`.
 - Supabase: `supabase/schema.sql` e Edge Function `supabase/functions/buscar-letra`.
 - Não commitar `.env`. Fonte: `G:\Desktop\Slides Missa\missa 10-10.pptm`.
+- Liturgia (cor/dia pela data): `src/lib/liturgia.js`. Cena animada: `src/Igreja.jsx`. Importar acervo no Supabase: `scripts/importar-acervo.mjs`.

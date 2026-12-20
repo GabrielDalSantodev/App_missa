@@ -39,7 +39,7 @@ export function dataExtenso(iso) {
 }
 
 /**
- * missa = { data: 'YYYY-MM-DD', capa: url|dataURL, encerramento?: url|dataURL,
+ * missa = { data: 'YYYY-MM-DD', capa: url|dataURL (logo), cor: 'RRGGBB', subtitulo?: string, encerramento?: url|dataURL,
  *           partes: [{ id, itens: [{ kind, slides: string[] }] }] }
  * Slide vazio ('') vira slide preto (como no modelo, onde o padre fala).
  */
@@ -53,11 +53,18 @@ export function montarPptx(missa) {
   }
   const branco = () => novo()
 
+  // Capa padrão do modelo: brasão, faixa na cor litúrgica com a data, e a saudação. Só mudam data, cor e logo.
+  const cor = missa.cor || '009242'
+  const claro = parseInt(cor.slice(0, 2), 16) * 0.3 + parseInt(cor.slice(2, 4), 16) * 0.6 + parseInt(cor.slice(4), 16) * 0.1 > 150
   const capa = novo()
   capa.addImage({ ...img(missa.capa), x: 5.06, y: -0.16, w: 3.15, h: 4.73 })
+  capa.addShape('rect', { x: 0, y: 4.39, w: 13.33, h: 0.64, fill: { color: cor }, line: { color: cor } })
   capa.addText(dataExtenso(missa.data), {
-    x: 0, y: 4.39, w: 13.33, h: 0.64, align: 'center', color: 'FFFFFF', bold: true, fontFace: 'Comic Sans MS', fontSize: 32,
+    x: 0, y: 4.39, w: 13.33, h: 0.64, align: 'center', valign: 'middle', color: claro ? '000000' : 'FFFFFF', bold: true, fontFace: 'Comic Sans MS', fontSize: 32, margin: 0,
   })
+  if (missa.subtitulo) {
+    capa.addText(missa.subtitulo.toUpperCase(), { x: 0, y: 5.18, w: 13.33, h: 0.5, align: 'center', color: 'FFFFFF', bold: true, fontFace: 'Arial', fontSize: 24, margin: 0 })
+  }
   capa.addText('Sejam todos bem-vindos a Santa Missa.', {
     x: 0, y: 6.39, w: 13.33, h: 0.77, align: 'center', color: 'FFFFFF', fontFace: 'Calisto MT', fontSize: 40,
   })

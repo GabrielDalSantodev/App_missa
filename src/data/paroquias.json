@@ -1,0 +1,80 @@
+[
+ {
+  "id": "igreja-matriz-sao-pedro-apostolo-itaipava",
+  "nome": "Igreja Matriz São Pedro Apóstolo",
+  "bairro": "Itaipava",
+  "logo": "brasao.png"
+ },
+ {
+  "id": "comunidade-santo-antonio-brilhante-ii",
+  "nome": "Comunidade Santo Antônio",
+  "bairro": "Brilhante II",
+  "logo": null
+ },
+ {
+  "id": "comunidade-sao-sebastiao-laranjeiras",
+  "nome": "Comunidade São Sebastião",
+  "bairro": "Laranjeiras",
+  "logo": null
+ },
+ {
+  "id": "comunidade-nossa-senhora-do-carmo-quilometro-doze-km-12",
+  "nome": "Comunidade Nossa Senhora do Carmo",
+  "bairro": "Quilômetro Doze (Km 12)",
+  "logo": null
+ },
+ {
+  "id": "comunidade-sao-roque-arraial-dos-cunha",
+  "nome": "Comunidade São Roque",
+  "bairro": "Arraial dos Cunha",
+  "logo": null
+ },
+ {
+  "id": "comunidade-sagrado-coracao-de-jesus-brilhante-i",
+  "nome": "Comunidade Sagrado Coração de Jesus",
+  "bairro": "Brilhante I",
+  "logo": null
+ },
+ {
+  "id": "comunidade-nossa-senhora-de-fatima-rio-do-meio",
+  "nome": "Comunidade Nossa Senhora de Fátima",
+  "bairro": "Rio do Meio",
+  "logo": null
+ },
+ {
+  "id": "comunidade-sao-jose-campeche",
+  "nome": "Comunidade São José",
+  "bairro": "Campeche",
+  "logo": null
+ },
+ {
+  "id": "comunidade-nossa-senhora-do-perpetuo-socorro-baia",
+  "nome": "Comunidade Nossa Senhora do Perpétuo Socorro",
+  "bairro": "Baia",
+  "logo": null
+ },
+ {
+  "id": "comunidade-sao-paulo-loteamento-sao-pedro",
+  "nome": "Comunidade São Paulo",
+  "bairro": "Loteamento São Pedro",
+  "logo": null
+ },
+ {
+  "id": "comunidade-nossa-senhora-auxiliadora-itaipava",
+  "nome": "Comunidade Nossa Senhora Auxiliadora",
+  "bairro": "Itaipava",
+  "logo": null
+ },
+ {
+  "id": "comunidade-nossa-senhora-imaculada-conceicao-canhanduba-i",
+  "nome": "Comunidade Nossa Senhora Imaculada Conceição",
+  "bairro": "Canhanduba I",
+  "logo": null
+ },
+ {
+  "id": "comunidade-nossa-senhora-do-rosario-canhanduba-ii",
+  "nome": "Comunidade Nossa Senhora do Rosário",
+  "bairro": "Canhanduba II",
+  "logo": null
+ }
+]

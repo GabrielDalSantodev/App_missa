@@ -9,7 +9,13 @@ export const sb = url && key ? createClient(url, key) : null
 export const PARTES = seed.parts
 const LS = 'missa.acervo.v1'
 
-const lerLocal = () => JSON.parse(localStorage.getItem(LS) || 'null') || seed.items
+// Junta o que o modelo ganhou depois (orações eucarísticas etc.) ao acervo que a pessoa já tinha salvo.
+const lerLocal = () => {
+  const local = JSON.parse(localStorage.getItem(LS) || 'null')
+  if (!local) return seed.items
+  const ids = new Set(local.map((m) => m.id))
+  return [...local, ...seed.items.filter((m) => !ids.has(m.id) && (m.euc || m.fim || !m.rascunho && m.id.startsWith('adv4-')))]
+}
 const gravarLocal = (itens) => localStorage.setItem(LS, JSON.stringify(itens))
 
 export async function carregarAcervo() {

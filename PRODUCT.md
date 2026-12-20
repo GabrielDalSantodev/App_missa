@@ -30,6 +30,10 @@ Acervo próprio de músicas e padrões da paróquia, no formato exato dos slides
 
 ## Capabilities and Constraints
 
+- Paróquia Apóstolo São Pedro (matriz em Itaipava, Itajaí) e 12 comunidades de Itaipava até Limoeiro, todas responsabilidade da matriz. Cada uma escolhe/envia seu logo; sem logo usa o brasão da paróquia.
+- Capa padrão: logo, faixa na cor litúrgica com a data, dia litúrgico e saudação. Só mudam data, cor e logo; cor e dia litúrgico sugeridos pela data.
+- Oração eucarística: escolhe I–VIII e as respostas do povo entram prontas; ou texto livre no lugar (diácono, sem consagração); doxologia opcional.
+
 - Escolher, adicionar, remover e reordenar músicas por parte.
 - Música fora do acervo: pessoa cola o link do site da letra; Edge Function `buscar-letra` lê a página (sem IA) e o app monta os slides. Sempre revisar antes de salvar. Antes, checar se já existe (título + letra).
 - Escolha de música por busca (nome, primeira estrofe ou refrão), sem lista de opções.
