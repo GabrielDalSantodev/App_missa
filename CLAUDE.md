@@ -3,5 +3,5 @@
 - Rodar: `npm run dev` | testar: `npm test` | build: `npm run build`.
 - Gerador pptx: `src/lib/pptx.js` (padrão do modelo: fundo preto, Arial 44 / Calibri 60 negrito).
 - Dados: `src/lib/store.js` (Supabase se `.env`, senão localStorage); seed do modelo em `src/data/seed.json`.
-- Supabase: `supabase/schema.sql` e Edge Function `supabase/functions/extrair-letra`.
+- Supabase: `supabase/schema.sql` e Edge Function `supabase/functions/buscar-letra`.
 - Não commitar `.env`. Fonte: `G:\Desktop\Slides Missa\missa 10-10.pptm`.

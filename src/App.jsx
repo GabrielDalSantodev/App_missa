@@ -9,7 +9,7 @@ const hoje = () => new Date().toISOString().slice(0, 10)
 const nomeParte = (id) => PARTES.find((p) => p.id === id)?.name ?? id
 const PARTES_EDITAVEIS = PARTES.filter((p) => !['capa', 'encerramento'].includes(p.id))
 const PRETO = '[preto]'
-const revisar = (m) => (m.rascunho ? ' · revisar título' : m.versao === 'nao-identificada' ? ' · versão não identificada' : '')
+const revisar = (m) => (m.rascunho ? ' · revisar título' : '')
 const paraTexto = (slides) => slides.map((s) => s || PRETO).join('\n\n')
 const deTexto = (t) => t.split(/\n\s*\n/).map((s) => s.trim()).map((s) => (s === PRETO ? '' : s)).filter((s, i, a) => s || a.length > 1)
 
