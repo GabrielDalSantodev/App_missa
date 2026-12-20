@@ -39,7 +39,7 @@ export const novoId = (titulo) =>
 
 // Missa padrão = tudo do modelo, na ordem das partes.
 export const selecaoPadrao = () =>
-  Object.fromEntries(PARTES.map((p) => [p.id, seed.items.filter((i) => i.part === p.id).map((i) => i.id)]))
+  Object.fromEntries(PARTES.map((p) => [p.id, seed.items.filter((i) => i.padrao && i.part === p.id).map((i) => i.id)]))
 
 export const login = (email, password) => sb.auth.signInWithPassword({ email, password })
 export const logout = () => sb.auth.signOut()

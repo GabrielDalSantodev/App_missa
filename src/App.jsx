@@ -9,6 +9,7 @@ const hoje = () => new Date().toISOString().slice(0, 10)
 const nomeParte = (id) => PARTES.find((p) => p.id === id)?.name ?? id
 const PARTES_EDITAVEIS = PARTES.filter((p) => !['capa', 'encerramento'].includes(p.id))
 const PRETO = '[preto]'
+const revisar = (m) => (m.rascunho ? ' · revisar título' : m.versao === 'nao-identificada' ? ' · versão não identificada' : '')
 const paraTexto = (slides) => slides.map((s) => s || PRETO).join('\n\n')
 const deTexto = (t) => t.split(/\n\s*\n/).map((s) => s.trim()).map((s) => (s === PRETO ? '' : s)).filter((s, i, a) => s || a.length > 1)
 
@@ -107,7 +108,7 @@ function Missa({ missa, setMissa, setIds, porId, acervo, gerar, totalSlides, abr
                     <details>
                       <summary>
                         <span className="titulo">{m.title}</span>
-                        <span className="meta">{m.slides.length} {m.slides.length === 1 ? 'slide' : 'slides'}{m.fixed ? ' · texto fixo' : ''}</span>
+                        <span className="meta">{m.slides.length} {m.slides.length === 1 ? 'slide' : 'slides'}{m.fixed ? ' · texto fixo' : ''}{revisar(m)}</span>
                       </summary>
                       <ol className="previa">{m.slides.map((s, k) => <li key={k}>{s || <em>slide preto</em>}</li>)}</ol>
                     </details>
@@ -151,7 +152,7 @@ function Busca({ acervo, excluir, onEscolher, onNova }) {
             <li key={musica.id}>
               <button onClick={() => { onEscolher(musica.id); setQ('') }}>
                 <span className="titulo">{musica.title}</span>
-                <span className="meta">{nomeParte(musica.part)}</span>
+                <span className="meta">{nomeParte(musica.part)}{revisar(musica)}</span>
                 {trecho && <span className="trecho">…{trecho.slice(0, 90)}…</span>}
               </button>
             </li>
@@ -202,7 +203,7 @@ function Acervo({ acervo, podeEditar, sessao, editando, setEditando, recarregar 
             {lista.map((m) => (
               <li key={m.id}>
                 <span className="titulo">{m.title}</span>
-                <span className="meta">{nomeParte(m.part)} · {m.slides.length} slides</span>
+                <span className="meta">{nomeParte(m.part)} · {m.slides.length} slides{revisar(m)}</span>
                 <div className="acoes"><button disabled={!podeEditar} onClick={() => setEditando(m)}>Editar</button></div>
               </li>
             ))}
