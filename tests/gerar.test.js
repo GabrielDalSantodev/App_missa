@@ -61,6 +61,23 @@ test('extrairLetraHtml lê estrofes e título de uma página de letra', () => {
   assert.ok(r.letra.includes('Meu reino anunciar') && r.letra.includes('verdade & paz') && !r.letra.includes('menu'))
 })
 
+test('extrairLetraHtml tira acordes, rótulos e rodapé de página de cifra', () => {
+  const html = `<html><head><title>Alfa e Ômega - Cifra Club</title></head><body><pre class="cifra-letra">[Intro] <b>C#M</b>  <b>B</b>  <b>A/B</b>
+
+<b>A</b>     <b>C#M</b>
+Alfa, Ômega, princípio e fim
+<b>F#M</b>    <b>B7</b>
+Ele é, Ele é
+
+C#M   B   A
+E para sempre cantarei
+
+Informações da música
+Composição: Eugênio Jorge</pre></body></html>`
+  const l = extrairLetraHtml(html).letra
+  assert.equal(l, 'Alfa, Ômega, princípio e fim\nEle é, Ele é\n\nE para sempre cantarei')
+})
+
 test('acervo importado: ids únicos, partes válidas, todos com slides', () => {
   const ids = new Set(seed.items.map((i) => i.id))
   assert.equal(ids.size, seed.items.length)
