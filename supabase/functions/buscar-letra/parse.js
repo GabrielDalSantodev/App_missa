@@ -18,6 +18,8 @@ const soAcordes = (linha) => {
   const t = linha.trim().split(/\s+/).filter(Boolean)
   return t.length > 0 && t.some((x) => ACORDE.test(x)) && t.every((x) => ACORDE.test(x) || NEUTRO.test(x))
 }
+// Acorde que não pode ser palavra: mais que a nota sozinha (BM, F#m7, C/G). "Em"/"EM" é palavra, fica.
+const acordeInequivoco = (t) => ACORDE.test(t) && t.length > 1 && !/^em$/i.test(t)
 // Sites de cifra marcam acorde em <b>; some o acorde, fica a letra.
 const semAcordesInline = (html) => html.replace(/<(b|strong)[^>]*>\s*([^<]*?)\s*<\/\1>/gi, (m, _t, c) => (ACORDE.test(c.trim()) ? '\u0001' : m)) // \u0001 marca onde havia acorde, para soLetra descartar a linha que sobrar vazia
 
@@ -25,7 +27,7 @@ const semAcordesInline = (html) => html.replace(/<(b|strong)[^>]*>\s*([^<]*?)\s*
 function soLetra(texto) {
   const cortado = texto.replace(/informa[çc][õo]es da m[úu]sica[\s\S]*$/i, '').replace(/\n\s*compositor(?:es)?\s*:[\s\S]*$/i, '')
   const linhas = cortado.split('\n').map((l) =>
-    ({ orig: l, l: l.replace(/\u0001/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/[ \t]+/g, ' ').trim() })).filter(({ orig, l }) =>
+    ({ orig: l, l: l.replace(/\u0001/g, ' ').split(/\s+/).filter((t) => !acordeInequivoco(t)).join(' ').replace(/\[[^\]]*\]/g, ' ').replace(/[ \t]+/g, ' ').trim() })).filter(({ orig, l }) =>
     !(l === '' && orig.trim() !== '') && !soAcordes(l) && !/^[EADGBe]\|[-0-9|hpb/\\~x ]+$/.test(l) && !/^(tom|intro|ponte|solo|capo|riff)\s*[:\-]/i.test(l)).map(({ l }) => l)
   return linhas.join('\n').replace(/\n{3,}/g, '\n\n').trim()
 }

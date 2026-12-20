@@ -164,3 +164,15 @@ select { text-overflow: ellipsis; }
 .linha-botoes > button, .arquivo { flex: 1 1 auto; }
 button, summary, .cor, .opcao { min-height: 2.5rem; }
 @media (max-width: 600px) { .topo nav { width: 100%; } .topo nav button { flex: 1; } main { padding-inline: .75rem; } }
+
+/* editor de slides: texto à esquerda, prévia à direita */
+.editor { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 56rem) { .editor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.editor-texto { display: grid; gap: .6rem; }
+.editor-texto textarea { min-height: 0; }
+.editor-previa { background: #eef1f7; border-radius: 8px; padding: .75rem; }
+.slides { display: grid; gap: .6rem; max-height: 32rem; overflow-y: auto; padding-right: .25rem; }
+.slide { position: relative; margin: 0; aspect-ratio: 16 / 9; background: #000; border-radius: 4px; display: grid; place-items: center; container-type: inline-size; overflow: hidden; }
+.slide figcaption { position: absolute; top: 3px; left: 6px; font-size: .7rem; color: #8b93a7; }
+.slide p { white-space: pre-line; margin: 0; padding: 0 5%; color: #fff; font-weight: 700; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+.slide .preto { font-size: .8rem; font-weight: 400; color: #6b7388; }

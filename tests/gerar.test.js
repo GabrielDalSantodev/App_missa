@@ -78,6 +78,13 @@ Composição: Eugênio Jorge</pre></body></html>`
   assert.equal(l, 'Alfa, Ômega, princípio e fim\nEle é, Ele é\n\nE para sempre cantarei')
 })
 
+test('extrairLetraHtml tira acorde solto no meio da letra, mas mantém "em"', () => {
+  const html = `<pre class="letra">Ele é BM Alfa
+F#m7 Vivo em mim e C/G Deus</pre>`
+  const l = extrairLetraHtml(html).letra
+  assert.ok(!/BM|F#m7|C\/G/.test(l) && l.includes('Vivo em mim'), l)
+})
+
 test('acervo importado: ids únicos, partes válidas, todos com slides', () => {
   const ids = new Set(seed.items.map((i) => i.id))
   assert.equal(ids.size, seed.items.length)

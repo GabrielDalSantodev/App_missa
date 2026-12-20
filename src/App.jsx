@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { PARTES, carregarAcervo, salvarMusica, excluirMusica, novoId, selecaoPadrao, sb, login, logout } from './lib/store.js'
-import { baixarPptx, dataExtenso } from './lib/pptx.js'
+import { baixarPptx, dataExtenso, fitSize } from './lib/pptx.js'
 import { dividirLetra, acharDuplicada, buscarMusicas } from './lib/split.js'
 import { buscarPorLink } from './lib/extrair.js'
 import { liturgia, CORES } from './lib/liturgia.js'
@@ -10,7 +10,14 @@ import Igreja from './Igreja.jsx'
 const LS_MISSA = 'missa.atual.v2'
 const hoje = () => new Date().toLocaleDateString('sv-SE')
 const nomeParte = (id) => PARTES.find((p) => p.id === id)?.name ?? id
-const PARTES_EDITAVEIS = PARTES.filter((p) => !['capa', 'encerramento'].includes(p.id))
+const IDS_FIXOS = new Set(PARTES.map((p) => p.id))
+// Parte criada pela pessoa: o próprio nome é o id guardado na música; aparece antes do "Final".
+function partesDoAcervo(acervo) {
+  const extra = [...new Set(acervo.map((m) => m.part).filter((p) => p && !IDS_FIXOS.has(p)))].sort().map((id) => ({ id, name: id }))
+  const i = PARTES.findIndex((p) => p.id === 'final')
+  return [...PARTES.slice(0, i), ...extra, ...PARTES.slice(i)]
+}
+const semCapaEFim = (partes) => partes.filter((p) => !['capa', 'encerramento'].includes(p.id))
 const PRETO = '[preto]'
 const paraTexto = (slides) => slides.map((s) => s || PRETO).join('\n\n')
 const deTexto = (t) => t.split(/\n\s*\n/).map((s) => s.trim()).map((s) => (s === PRETO ? '' : s)).filter((s, i, a) => s || a.length > 1)
@@ -49,6 +56,7 @@ export default function App() {
 
   const porId = useMemo(() => Object.fromEntries(acervo.map((m) => [m.id, m])), [acervo])
   const podeEditar = !sb || !!sessao
+  const partes = useMemo(() => partesDoAcervo(acervo), [acervo])
   const paroquias = [...paroquiasBase, ...missa.extras]
   const paroquia = paroquias.find((p) => p.id === missa.paroquia) ?? paroquias[0]
   const logo = missa.logos[paroquia.id] || (paroquia.logo ? `./${paroquia.logo}` : './brasao.png')
@@ -74,8 +82,8 @@ export default function App() {
       <main>
         {erro && <p role="alert" className="erro">{erro}</p>}
         {aba === 'missa'
-          ? <Missa {...{ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia, logo }} />
-          : <Acervo {...{ acervo, podeEditar, sessao, editando, setEditando, recarregar }} />}
+          ? <Missa {...{ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia, logo, partes }} />
+          : <Acervo {...{ acervo, podeEditar, sessao, editando, setEditando, recarregar, partes }} />}
       </main>
       <footer className="rodape">Paróquia Apóstolo São Pedro · Pascom</footer>
     </>
@@ -89,11 +97,11 @@ function itensEucaristia(missa, porId) {
   return [...corpo, ...(e.fim ? [porId['oe-fim']] : [])].filter((i) => i && i.slides.length)
 }
 
-function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia, logo }) {
+function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia, logo, partes }) {
   const [gerando, setGerando] = useState(false)
   const setIds = (parte, ids) => setMissa((m) => ({ ...m, selecao: { ...m.selecao, [parte]: ids } }))
   const itens = (p) => (p.id === 'eucaristia' ? itensEucaristia(missa, porId) : (missa.selecao[p.id] || []).map((id) => porId[id]).filter(Boolean))
-  const total = 1 + PARTES.reduce((n, p) => { const it = itens(p); return n + (it.length ? 1 : 0) + it.reduce((k, i) => k + i.slides.length, 0) }, 0)
+  const total = 1 + partes.reduce((n, p) => { const it = itens(p); return n + (it.length ? 1 : 0) + it.reduce((k, i) => k + i.slides.length, 0) }, 0)
 
   const mudaData = (data) => {
     if (!data) return
@@ -107,7 +115,7 @@ function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia,
     try {
       await baixarPptx({
         data: missa.data, capa: logo, cor: (CORES[missa.cor] ?? CORES.verde).hex, subtitulo: missa.subtitulo,
-        encerramento: missa.encerramento || undefined, partes: PARTES.map((p) => ({ id: p.id, itens: itens(p) })),
+        encerramento: missa.encerramento || undefined, partes: partes.map((p) => ({ id: p.id, itens: itens(p) })),
       }, `Missa ${missa.data}.pptx`)
     } finally { setGerando(false) }
   }
@@ -158,7 +166,7 @@ function Missa({ missa, setMissa, porId, acervo, abrirNova, paroquias, paroquia,
         </div>
       </section>
 
-      {PARTES_EDITAVEIS.map((p) => {
+      {semCapaEFim(partes).map((p) => {
         if (p.id === 'eucaristia') return <Eucaristia key={p.id} missa={missa} setMissa={setMissa} acervo={acervo} />
         const ids = missa.selecao[p.id] || []
         const mover = (i, d) => { const n = [...ids]; [n[i], n[i + d]] = [n[i + d], n[i]]; setIds(p.id, n) }
@@ -281,7 +289,7 @@ function Busca({ acervo, excluir, onEscolher, onNova }) {
   )
 }
 
-function Acervo({ acervo, podeEditar, sessao, editando, setEditando, recarregar }) {
+function Acervo({ acervo, podeEditar, sessao, editando, setEditando, recarregar, partes }) {
   const [porParte, setFiltro] = useState('')
   const [q, setQ] = useState('')
   const base = acervo.filter((m) => !porParte || m.part === porParte)
@@ -295,7 +303,7 @@ function Acervo({ acervo, podeEditar, sessao, editando, setEditando, recarregar 
       )}
       {editando ? (
         <section className="painel">
-          <Form key={editando.id || 'nova'} musica={editando} acervo={acervo} podeEditar={podeEditar}
+          <Form key={editando.id || 'nova'} musica={editando} acervo={acervo} partes={partes} podeEditar={podeEditar}
             fechar={() => setEditando(null)} salvou={() => { setEditando(null); recarregar() }} />
         </section>
       ) : (
@@ -307,7 +315,7 @@ function Acervo({ acervo, podeEditar, sessao, editando, setEditando, recarregar 
             <label>Parte
               <select value={porParte} onChange={(e) => setFiltro(e.target.value)}>
                 <option value="">Todas</option>
-                {PARTES_EDITAVEIS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+                {semCapaEFim(partes).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
             </label>
             <p className="resumo">{achados.length} {achados.length === 1 ? 'item' : 'itens'}</p>
@@ -344,13 +352,17 @@ function Entrar() {
   )
 }
 
-function Form({ musica, acervo, podeEditar, fechar, salvou }) {
+function Form({ musica, acervo, partes, podeEditar, fechar, salvou }) {
   const [m, setM] = useState(musica)
   const [texto, setTexto] = useState(paraTexto(musica.slides))
   const [ocupado, setOcupado] = useState('')
   const [link, setLink] = useState('')
   const [msg, setMsg] = useState('')
   const nova = !musica.id
+  const areaRef = useRef(null)
+  const opcoes = semCapaEFim(partes)
+  const [criandoParte, setCriandoParte] = useState(false)
+  const parteDesconhecida = m.part && !opcoes.some((p) => p.id === m.part)
   const slides = deTexto(texto)
   const duplicada = nova ? acharDuplicada(acervo, m.title, slides) : null
 
@@ -362,6 +374,13 @@ function Form({ musica, acervo, podeEditar, fechar, salvou }) {
       setTexto(dividirLetra(r.letra).join('\n\n'))
       setMsg(`Letra lida de ${r.fonte}. Confira cada slide antes de salvar.`)
     } catch (e) { setMsg(e.message) } finally { setOcupado('') }
+  }
+
+  function quebrarAqui() {
+    const el = areaRef.current
+    const i = el.selectionStart
+    const novo = texto.slice(0, i).replace(/[ \t\n]+$/, '') + '\n\n' + texto.slice(i).replace(/^[ \t\n]+/, '')
+    setTexto(novo)
   }
 
   async function salvar(ev) {
@@ -377,9 +396,12 @@ function Form({ musica, acervo, podeEditar, fechar, salvou }) {
       <label>Título<input required value={m.title} onChange={(e) => setM({ ...m, title: e.target.value })} /></label>
       <div className="duas">
         <label>Parte da missa
-          <select value={m.part} onChange={(e) => setM({ ...m, part: e.target.value })}>
-            {PARTES_EDITAVEIS.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+          <select value={criandoParte ? '__nova__' : m.part} onChange={(e) => { if (e.target.value === '__nova__') { setCriandoParte(true); setM({ ...m, part: '' }) } else { setCriandoParte(false); setM({ ...m, part: e.target.value }) } }}>
+            {opcoes.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+            {parteDesconhecida && !criandoParte && <option value={m.part}>{m.part}</option>}
+            <option value="__nova__">+ Nova parte da missa…</option>
           </select>
+          {criandoParte && <input required autoFocus placeholder="Nome da nova parte (ex.: Dízimo)" value={m.part} onChange={(e) => setM({ ...m, part: e.target.value.trimStart() })} />}
         </label>
         <label>Tipo de slide
           <select value={m.kind} onChange={(e) => setM({ ...m, kind: e.target.value })}>
@@ -402,12 +424,25 @@ function Form({ musica, acervo, podeEditar, fechar, salvou }) {
         {ocupado && <p className="nota" role="status">{ocupado}</p>}
         {msg && <p className="nota" role="status">{msg}</p>}
       </fieldset>
-      <label>Slides (um por bloco, separados por linha em branco; <code>{PRETO}</code> = slide preto)
-        <textarea rows={14} value={texto} onChange={(e) => setTexto(e.target.value)} />
-      </label>
-      <div className="linha-botoes">
-        <button type="button" onClick={() => setTexto(dividirLetra(texto).join('\n\n'))}>Dividir letra colada em slides</button>
-        <span className="nota">{slides.length} slides</span>
+      <div className="editor">
+        <div className="editor-texto">
+          <label>Texto dos slides
+            <textarea ref={areaRef} rows={9} value={texto} onChange={(e) => setTexto(e.target.value)} />
+          </label>
+          <p className="nota">Linha em branco = novo slide. Clique no texto onde quer cortar e use o botão. <code>{PRETO}</code> numa linha sozinha = slide preto.</p>
+          <div className="linha-botoes">
+            <button type="button" onClick={quebrarAqui}>Quebrar slide onde está o cursor</button>
+            <button type="button" onClick={() => setTexto(dividirLetra(texto.replace(/\n\s*\n/g, '\n')).join('\n\n'))}>Dividir tudo automaticamente</button>
+            <button type="button" onClick={() => setTexto(texto.replace(/\n\s*\n/g, '\n'))}>Juntar tudo em um slide</button>
+          </div>
+        </div>
+        <div className="editor-previa" aria-label="Como vai ficar">
+          <p className="nota"><strong>{slides.length}</strong> {slides.length === 1 ? 'slide' : 'slides'} · como vai ficar</p>
+          <div className="slides">
+            {slides.map((t, i) => <SlidePrevia key={i} n={i + 1} texto={t} kind={m.kind} />)}
+            {!slides.length && <p className="vazio">Os slides aparecem aqui.</p>}
+          </div>
+        </div>
       </div>
       <div className="acoes fim">
         {!nova && <button type="button" className="perigo" disabled={!podeEditar} onClick={async () => { if (confirm(`Excluir “${m.title}” do acervo?`)) { await excluirMusica(m.id); salvou() } }}>Excluir</button>}
@@ -415,5 +450,19 @@ function Form({ musica, acervo, podeEditar, fechar, salvou }) {
         <button className="primario" disabled={!podeEditar}>Salvar</button>
       </div>
     </form>
+  )
+}
+
+// Prévia fiel do slide: fundo preto, texto branco negrito centralizado, no mesmo tamanho que o .pptx usa.
+function SlidePrevia({ texto, kind, n }) {
+  const base = kind === 'letra' ? 44 : 60
+  const tam = fitSize(texto || ' ', base)
+  return (
+    <figure className="slide" aria-label={`Slide ${n}`}>
+      <figcaption>{n}</figcaption>
+      {texto
+        ? <p style={{ fontSize: `${(tam / 960) * 100}cqw`, fontFamily: kind === 'letra' ? 'Arial, sans-serif' : 'Calibri, Carlito, Arial, sans-serif' }}>{texto}</p>
+        : <p className="preto">slide preto</p>}
+    </figure>
   )
 }
