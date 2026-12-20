@@ -243,9 +243,16 @@ function AposParte({ parte, missa, setMissa, porId, acervo, abrirNova }) {
           {a.ids.length > 0 && (
             <ul className="lista">
               {a.ids.map((id) => porId[id] && (
-                <li key={id}><span className="titulo">{porId[id].title}</span>
-                  <span className="meta">{porId[id].slides.length} slides</span>
-                  <div className="acoes"><button aria-label={`Tirar ${porId[id].title}`} onClick={() => set({ ids: a.ids.filter((x) => x !== id) })}>Tirar</button></div></li>
+                <li key={id}>
+                  <details>
+                    <summary>
+                      <span className="titulo">{porId[id].title}</span>
+                      <span className="meta">{porId[id].slides.length} {porId[id].slides.length === 1 ? 'slide' : 'slides'}{porId[id].fixed ? ' · texto fixo' : ''}{revisar(porId[id])}</span>
+                    </summary>
+                    <ol className="previa">{porId[id].slides.map((t, k) => <li key={k}>{t || <em>slide preto</em>}</li>)}</ol>
+                  </details>
+                  <div className="acoes"><button aria-label={`Tirar ${porId[id].title}`} onClick={() => set({ ids: a.ids.filter((x) => x !== id) })}>Tirar</button></div>
+                </li>
               ))}
             </ul>
           )}
