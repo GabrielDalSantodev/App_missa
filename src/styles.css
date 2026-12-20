@@ -44,7 +44,7 @@ body { margin: 0; min-height: 100vh; }
 @media (prefers-reduced-motion: reduce) { .cena * { animation: none !important; } }
 
 /* ---- topo ---- */
-.topo { display: flex; flex-wrap: wrap; align-items: stretch; min-height: min(44vh, 330px); justify-content: space-between; gap: 1rem 2rem; padding: 1.4rem clamp(1rem, 4vw, 3rem) 0; max-width: 72rem; margin: 0 auto; }
+.topo { display: flex; flex-wrap: wrap; align-items: stretch; min-height: min(48vh, 400px); justify-content: space-between; gap: 1rem 2rem; padding: 1.4rem clamp(1rem, 4vw, 3rem) 0; max-width: 72rem; margin: 0 auto; }
 .marca { display: flex; align-items: center; gap: 1rem; color: #fff; text-shadow: 0 2px 10px rgb(0 0 0 / .55); }
 .marca img { height: 84px; width: auto; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .5)); }
 .marca h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: .01em; line-height: 1.1; }
@@ -181,3 +181,90 @@ button, summary, .cor, .opcao { min-height: 2.5rem; }
 .apos { border-top: 1px dashed var(--linha); margin-top: .9rem; padding-top: .7rem; display: grid; gap: .6rem; }
 .grupo { display: grid; gap: 1rem; }
 .apos-solto { padding-block: .8rem; }
+
+/* ---- história do padroeiro (fundo animado) ---- */
+.topo { position: relative; }
+.cena.historia.ativa { z-index: 5; pointer-events: auto; }
+.camera { transform: translateY(-62px); transform-box: view-box; transform-origin: 800px 450px; transition: transform 1.8s cubic-bezier(.4, 0, .2, 1); }
+.camera.perto { transform: translateY(40px); }
+@media (max-aspect-ratio: 1/1) { .camera, .camera.perto { transform: none; } }
+.entra { animation: entra .9s ease-out both; }
+.sai { animation: none; }
+@keyframes entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sai { from { opacity: 1; } to { opacity: 0; } }
+.ator { cursor: pointer; animation: chega .9s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes chega { from { transform: translateX(var(--dx)); opacity: 0; } to { transform: none; opacity: 1; } }
+.ator.pula { animation: pula .55s ease-out; }
+@keyframes pula { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-34px); } 70% { transform: translateY(-6px); } }
+.bob { animation: bob 2.4s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+.flutua { animation: flutua 3s ease-in-out infinite alternate; }
+@keyframes flutua { from { transform: translateY(-12px); } to { transform: translateY(8px); } }
+.asas { transform-box: fill-box; transform-origin: center; animation: bate .7s ease-in-out infinite alternate; }
+@keyframes bate { from { transform: scaleX(.8); } to { transform: scaleX(1.06); } }
+.halo { animation: halo 2.6s ease-in-out infinite alternate; }
+@keyframes halo { from { fill-opacity: .3; } to { fill-opacity: .75; } }
+.balanca, .sway { transform-box: fill-box; transform-origin: center bottom; animation: balanca 4.5s ease-in-out infinite alternate; }
+@keyframes balanca { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+.onda { animation: onda 7s linear infinite; }
+@keyframes onda { to { transform: translateX(-200px); } }
+.gira { animation: gira 60s linear infinite; }
+.gira.lento { animation-duration: 140s; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.nv { animation: desliza 130s linear infinite; }
+.nv-chao { animation: flutuaX 9s ease-in-out infinite alternate; }
+@keyframes flutuaX { from { transform: translateX(-24px); } to { transform: translateX(24px); } }
+.flor { animation: flor 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes flor { from { transform: scale(.8); } to { transform: scale(1.25); } }
+.chama { transform-box: fill-box; transform-origin: center bottom; animation: chama .45s ease-in-out infinite alternate; }
+@keyframes chama { from { transform: scale(1, .85) rotate(-3deg); } to { transform: scale(.9, 1.1) rotate(3deg); } }
+.pulsa { transform-box: fill-box; transform-origin: center; animation: pulsa 1.6s ease-in-out infinite; }
+@keyframes pulsa { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.pisca { transform-box: fill-box; transform-origin: center; animation: pisca 2s ease-in-out infinite alternate; }
+@keyframes pisca { from { transform: scale(.88) rotate(-4deg); opacity: .8; } to { transform: scale(1.1) rotate(4deg); opacity: 1; } }
+.peixe { animation: peixe 2.2s ease-in-out infinite alternate; }
+@keyframes peixe { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-14px) rotate(8deg); } }
+.voa { animation: voa 3.4s ease-in-out infinite alternate; }
+@keyframes voa { from { transform: translate(-12px, -104px); } to { transform: translate(12px, -124px); } }
+.asa { transform-box: fill-box; transform-origin: left bottom; animation: asa .5s ease-in-out infinite alternate; }
+@keyframes asa { from { transform: rotate(8deg); } to { transform: rotate(-14deg); } }
+.rabo { transform-box: fill-box; transform-origin: left bottom; animation: rabo .35s ease-in-out infinite alternate; }
+@keyframes rabo { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+.raio-luz, .vela-luz, .vitral { animation: vela 5s ease-in-out infinite alternate; }
+
+.ver-historia { position: fixed; top: .6rem; right: .6rem; z-index: 20; width: 34px; height: 34px; min-height: 0; padding: 0; display: grid; place-items: center; border-radius: 50%; background: rgb(7 20 51 / .55); color: #fff; border: 1px solid rgb(255 255 255 / .35); opacity: .6; }
+.ver-historia:hover:not(:disabled), .ver-historia:focus-visible { opacity: 1; background: rgb(7 20 51 / .85); }
+
+.legenda { position: absolute; right: 3.4rem; top: 1rem; width: min(21rem, 38%); background: rgb(7 20 51 / .74); color: #fff; padding: .55rem .9rem; border-radius: 10px; font-size: .86rem; }
+.legenda p { margin: 0; }
+.legenda-nome { color: #f3dfa3; font-weight: 700; font-size: .78rem; }
+.legenda-titulo { font-weight: 700; }
+.legenda-texto { color: #e6ecf8; }
+@media (max-width: 900px) { .legenda { display: none; } }
+
+/* modo só assistir */
+.modo-historia .topo, .modo-historia main, .modo-historia .rodape { display: none; }
+.palco { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.palco > * { pointer-events: none; }
+.palco button { pointer-events: auto; }
+.palco-topo { display: flex; justify-content: space-between; align-items: start; gap: 1rem; padding: 1rem 1.25rem; color: #fff; text-shadow: 0 2px 10px rgb(0 0 0 / .6); }
+.palco-topo h2 { margin: 0; font-size: clamp(1.3rem, 4vw, 2rem); }
+.palco-topo p { margin: .15rem 0 0; color: #f3dfa3; font-weight: 600; }
+.palco-sair { background: rgb(7 20 51 / .75); color: #fff; border-color: rgb(255 255 255 / .4); }
+.palco-fala { pointer-events: auto; align-self: center; width: min(46rem, 94vw); margin-bottom: .8rem; background: rgb(7 20 51 / .86); color: #fff; border-radius: 16px; padding: .75rem 1.1rem .85rem; box-shadow: 0 12px 30px rgb(0 0 0 / .4); }
+.palco-fala .legenda-titulo { margin: 0 0 .25rem; color: #f3dfa3; font-size: 1rem; }
+.palco-texto { margin: 0; font-size: clamp(1rem, 2.2vw, 1.2rem); line-height: 1.4; }
+.palco-barra { height: 4px; background: rgb(255 255 255 / .2); border-radius: 2px; margin: .6rem 0; overflow: hidden; }
+.palco-barra span { display: block; height: 100%; background: var(--ouro); transform-origin: left; animation: encher linear forwards; }
+@keyframes encher { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.palco-ctl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.palco-ctl button { background: rgb(255 255 255 / .12); color: #fff; border-color: rgb(255 255 255 / .35); }
+.palco-ctl button:hover:not(:disabled) { background: rgb(255 255 255 / .25); }
+.palco-ctl button[aria-pressed='true'] { background: var(--ouro); color: #14213d; border-color: var(--ouro); }
+.palco-pontos { display: flex; gap: .35rem; margin-left: auto; align-items: center; }
+.palco-pontos button { width: 14px; height: 14px; min-height: 0; padding: 0; border-radius: 50%; background: rgb(255 255 255 / .3); border: 0; }
+.palco-pontos button.on { background: var(--ouro); transform: scale(1.25); }
+
+/* título legível sobre qualquer cena */
+.marca > div { background: rgb(7 20 51 / .62); padding: .45rem .9rem; border-radius: 12px; text-shadow: none; }
+.palco-topo > div { background: rgb(7 20 51 / .62); padding: .4rem .85rem; border-radius: 12px; text-shadow: none; }

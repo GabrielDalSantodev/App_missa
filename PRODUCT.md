@@ -30,6 +30,8 @@ Acervo próprio de músicas e padrões da paróquia, no formato exato dos slides
 
 ## Capabilities and Constraints
 
+- Fundo animado: cada comunidade mostra a história do seu padroeiro (6 cenas, bonecos em SVG, para crianças). Botão discreto no canto abre o modo só assistir, com narração por voz e controles; some o editor.
+
 - Paróquia Apóstolo São Pedro (matriz em Itaipava, Itajaí) e 12 comunidades de Itaipava até Limoeiro, todas responsabilidade da matriz. Cada uma escolhe/envia seu logo; sem logo usa o brasão da paróquia.
 - Capa padrão: logo, faixa na cor litúrgica com a data, dia litúrgico e saudação. Só mudam data, cor e logo; cor e dia litúrgico sugeridos pela data.
 - Oração eucarística: escolhe I–VIII e as respostas do povo entram prontas; ou texto livre no lugar (diácono, sem consagração); doxologia opcional.

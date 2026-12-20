@@ -6,3 +6,4 @@
 - Supabase: `supabase/schema.sql` e Edge Function `supabase/functions/buscar-letra`.
 - Não commitar `.env`. Fonte: `G:\Desktop\Slides Missa\missa 10-10.pptm`.
 - Liturgia (cor/dia pela data): `src/lib/liturgia.js`. Cena animada: `src/Igreja.jsx`. Importar acervo no Supabase: `scripts/importar-acervo.mjs`.
+- Fundo animado e modo "só assistir": `src/historia/` (cenários, objetos, bonecos, player); textos em `src/data/historias.js` (13 padroeiros).
