@@ -73,9 +73,9 @@ const Pino = ({ x, h, c }) => <g><rect x={x - 6} y={-h} width="12" height={h} rx
 export const CHAO = {
   peixes: () => (
     <g>{[[-52, -10, 0], [4, -34, 0.6], [48, -4, 1.1]].map(([x, y, d], i) => (
-      <g key={i} className="peixe" style={{ animationDelay: `${d}s` }} transform={`translate(${x} ${y})`}>
+      <g key={i} transform={`translate(${x} ${y})`}><g className="peixe" style={{ animationDelay: `${d}s` }}>
         <path d="M-30,0 Q-10,-18 18,-4 Q-10,14 -30,0Z" fill="#7fc4e8" stroke="#3b86b0" strokeWidth="2" /><path d="M16,-4 L36,-18 L36,10Z" fill="#5aa8d0" /><circle cx="-18" cy="-4" r="2.4" fill="#123" />
-      </g>))}</g>
+      </g></g>))}</g>
   ),
   pao: () => (
     <g><ellipse cx="-22" cy="-14" rx="30" ry="16" fill="#d9a35a" stroke="#a8742f" strokeWidth="3" /><ellipse cx="26" cy="-12" rx="28" ry="15" fill="#e2ae65" stroke="#a8742f" strokeWidth="3" /><path d="M-34,-20 l8,8 M-20,-24 l8,8 M18,-18 l8,8 M32,-20 l8,8" stroke="#a8742f" strokeWidth="3" /></g>

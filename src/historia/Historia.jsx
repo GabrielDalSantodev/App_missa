@@ -29,10 +29,13 @@ function Cena({ cena, chave, idx }) {
 
 /** Controla qual cena aparece; avança sozinho. */
 export function useHistoria(historia, { tocando = true } = {}) {
-  const [i, setI] = useState(0)
+  const [estado, setEstado] = useState({ h: historia, i: 0 })
   const [play, setPlay] = useState(true)
   const n = historia?.cenas.length ?? 0
-  useEffect(() => setI(0), [historia])
+  // trocou de história (comunidade): volta à cena 1 na mesma renderização, sem mostrar cena velha
+  if (estado.h !== historia) setEstado({ h: historia, i: 0 })
+  const i = estado.h === historia && estado.i < n ? estado.i : 0
+  const setI = (f) => setEstado((e) => ({ h: historia, i: typeof f === 'function' ? f(e.h === historia ? e.i : 0) : f }))
   useEffect(() => {
     if (!historia || !play || !tocando) return
     const t = setTimeout(() => setI((x) => (x + 1) % n), duracao(historia.cenas[i]))
@@ -67,7 +70,7 @@ export function FundoHistoria({ historia, chave, i, modo }) {
   }, [i, historia])
   const cena = historia.cenas[i]
   return (
-    <svg className={`cena historia ${modo === 'historia' ? 'ativa' : ''}`} viewBox={retrato ? '380 -20 840 560' : '0 0 1600 900'} preserveAspectRatio={retrato ? (modo === 'historia' ? 'xMidYMid meet' : 'xMidYMin meet') : 'xMidYMid slice'} role="img" aria-label={`Cena: ${cena.titulo}. ${cena.texto}`}>
+    <svg aria-hidden={modo !== 'historia'} className={`cena historia ${modo === 'historia' ? 'ativa' : ''}`} viewBox={retrato ? '380 -20 840 560' : '0 0 1600 900'} preserveAspectRatio={retrato ? (modo === 'historia' ? 'xMidYMid meet' : 'xMidYMin meet') : 'xMidYMid slice'} role="img" aria-label={`Cena: ${cena.titulo}`}>
       <g className={`camera ${modo === 'historia' ? 'perto' : ''}`}>
         {prev && prev.h === historia && <g className="sai" key={`s${prev.i}`}><Cena cena={historia.cenas[prev.i]} chave={chave} idx={prev.i} /></g>}
         <g className="entra" key={`${chave}-${i}`}><Cena cena={cena} chave={chave} idx={i} /></g>
@@ -109,7 +112,12 @@ export function Palco({ historia, ctl, onSair }) {
   useEffect(() => { falar(cena.texto, voz) }, [i, voz, cena.texto, historia])
   useEffect(() => () => temVoz && window.speechSynthesis.cancel(), [temVoz])
   useEffect(() => {
-    const k = (e) => { if (e.key === 'Escape') onSair(); if (e.key === 'ArrowRight') prox(); if (e.key === 'ArrowLeft') ant(); if (e.key === ' ') { e.preventDefault(); setPlay((p) => !p) } }
+    const k = (e) => {
+      if (e.key === 'Escape') onSair()
+      if (e.key === 'ArrowRight') prox()
+      if (e.key === 'ArrowLeft') ant()
+      if (e.key === ' ' && !e.target.closest?.('button')) { e.preventDefault(); setPlay((p) => !p) } // espaço num botão focado aciona o botão
+    }
     window.addEventListener('keydown', k)
     return () => window.removeEventListener('keydown', k)
   })
@@ -117,22 +125,55 @@ export function Palco({ historia, ctl, onSair }) {
     <div className="palco">
       <header className="palco-topo">
         <div><h2>{historia.nome}</h2><p>Festa: {historia.festa} · toque nos personagens!</p></div>
-        <button className="palco-sair" onClick={onSair} aria-label="Voltar para montar a missa">Voltar</button>
+        <button className="palco-sair" autoFocus onClick={onSair} aria-label="Voltar para montar a missa">Voltar</button>
       </header>
-      <section className="palco-fala" aria-live="polite">
+      <section className="palco-fala">
         <p className="legenda-titulo">{cena.titulo}</p>
-        <p className="palco-texto">{cena.texto}</p>
+        <p className="palco-texto" aria-live="polite">{cena.texto}</p>
         <div className="palco-barra"><span key={`${historia.nome}-${i}-${play}`} style={{ animationDuration: `${duracao(cena)}ms`, animationPlayState: play ? 'running' : 'paused' }} /></div>
         <div className="palco-ctl">
           <button onClick={ant} aria-label="Cena anterior">◀</button>
           <button onClick={() => setPlay(!play)} aria-label={play ? 'Pausar' : 'Continuar'}>{play ? 'Pausar' : 'Continuar'}</button>
           <button onClick={prox} aria-label="Próxima cena">▶</button>
           {temVoz && <button aria-pressed={voz} onClick={() => setVoz(!voz)}>{voz ? 'Voz ligada' : 'Ouvir'}</button>}
-          <div className="palco-pontos" role="tablist" aria-label="Cenas">
-            {Array.from({ length: n }, (_, k) => <button key={k} role="tab" aria-selected={k === i} aria-label={`Cena ${k + 1}`} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}
+          <div className="palco-pontos" role="group" aria-label="Cenas">
+            {Array.from({ length: n }, (_, k) => <button key={k} aria-current={k === i ? 'step' : undefined} aria-label={`Cena ${k + 1}`} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}
           </div>
         </div>
       </section>
     </div>
+  )
+}
+
+const semMovimento = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** Tudo da história num componente só: assim o relógio das cenas não re-renderiza o app inteiro. */
+export function HistoriaUI({ historia, chave, modo, setModo }) {
+  const [oculta, setOculta] = useState(typeof document !== 'undefined' && document.hidden)
+  useEffect(() => {
+    const f = () => setOculta(document.hidden)
+    document.addEventListener('visibilitychange', f)
+    return () => document.removeEventListener('visibilitychange', f)
+  }, [])
+  const ctl = useHistoria(historia, { tocando: !oculta && !semMovimento() })
+  const botao = useRef(null)
+  const antes = useRef(modo)
+  useEffect(() => {
+    if (antes.current === 'historia' && modo === 'montar') botao.current?.focus() // devolve o foco ao botão que abriu
+    antes.current = modo
+  }, [modo])
+  return (
+    <>
+      <FundoHistoria historia={historia} chave={chave} i={ctl.i} modo={modo} />
+      {modo === 'historia' && <Palco historia={historia} ctl={ctl} onSair={() => setModo('montar')} />}
+      {modo === 'montar' && (
+        <>
+          <button ref={botao} className="ver-historia" onClick={() => setModo('historia')} aria-label={`Ver só a história de ${historia.nome}`} title="Ver a história do padroeiro">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A1.5 1.5 0 0 0 5 19.5V5.5zM5 19.5A2.5 2.5 0 0 0 7.5 22H20v-2H7.5a.5.5 0 0 1 0-1H20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+          </button>
+          <Legenda historia={historia} i={ctl.i} />
+        </>
+      )}
+    </>
   )
 }

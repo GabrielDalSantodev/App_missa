@@ -7,7 +7,7 @@ import { liturgia, CORES } from './lib/liturgia.js'
 import paroquiasBase from './data/paroquias.json'
 import Igreja from './Igreja.jsx'
 import { HISTORIAS, PADROEIRO } from './data/historias.js'
-import { FundoHistoria, Legenda, Palco, useHistoria } from './historia/Historia.jsx'
+import { HistoriaUI } from './historia/Historia.jsx'
 
 const LS_MISSA = 'missa.atual.v2'
 const hoje = () => new Date().toLocaleDateString('sv-SE')
@@ -65,19 +65,12 @@ export default function App() {
   const logo = missa.logos[paroquia.id] || (paroquia.logo ? `./${paroquia.logo}` : './brasao.png')
   const chave = PADROEIRO[paroquia.id]
   const historia = chave ? HISTORIAS[chave] : null
-  const ctl = useHistoria(historia)
 
   const abrirNova = (parte, title = '') => { setEditando({ id: '', title, part: parte || 'entrada', kind: 'letra', fixed: false, slides: [] }); setAba('acervo') }
 
   return (
     <div className={`app ${modo === 'historia' ? 'modo-historia' : ''}`}>
-      {historia ? <FundoHistoria historia={historia} chave={chave} i={ctl.i} modo={modo} /> : <Igreja />}
-      {historia && modo === 'historia' && <Palco historia={historia} ctl={ctl} onSair={() => setModo('montar')} />}
-      {historia && modo === 'montar' && (
-        <button className="ver-historia" onClick={() => setModo('historia')} aria-label={`Ver só a história de ${historia.nome}`} title="Ver a história do padroeiro">
-          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A1.5 1.5 0 0 0 5 19.5V5.5zM5 19.5A2.5 2.5 0 0 0 7.5 22H20v-2H7.5a.5.5 0 0 1 0-1H20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
-        </button>
-      )}
+      {historia ? <HistoriaUI historia={historia} chave={chave} modo={modo} setModo={setModo} /> : <Igreja />}
       <header className="topo">
         <div className="marca">
           <img src="./brasao.png" alt="Brasão da Paróquia Apóstolo São Pedro" />
@@ -90,7 +83,6 @@ export default function App() {
           <button aria-current={aba === 'missa'} onClick={() => setAba('missa')}>Montar missa</button>
           <button aria-current={aba === 'acervo'} onClick={() => setAba('acervo')}>Acervo de músicas</button>
         </nav>
-        {historia && <Legenda historia={historia} i={ctl.i} />}
       </header>
       <main>
         {erro && <p role="alert" className="erro">{erro}</p>}

@@ -184,6 +184,7 @@ button, summary, .cor, .opcao { min-height: 2.5rem; }
 
 /* ---- história do padroeiro (fundo animado) ---- */
 .topo { position: relative; }
+.app { position: relative; }
 .cena.historia.ativa { z-index: 5; pointer-events: auto; }
 .camera { transform: translateY(-62px); transform-box: view-box; transform-origin: 800px 450px; transition: transform 1.8s cubic-bezier(.4, 0, .2, 1); }
 .camera.perto { transform: translateY(40px); }
@@ -268,3 +269,4 @@ button, summary, .cor, .opcao { min-height: 2.5rem; }
 /* título legível sobre qualquer cena */
 .marca > div { background: rgb(7 20 51 / .62); padding: .45rem .9rem; border-radius: 12px; text-shadow: none; }
 .palco-topo > div { background: rgb(7 20 51 / .62); padding: .4rem .85rem; border-radius: 12px; text-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .camera { transition: none; } }

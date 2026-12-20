@@ -287,7 +287,7 @@ export const HISTORIAS = {
    },
    {
     "titulo": "Cuidado com carinho",
-    "texto": "Segundo a tradição, uma cristã chamada Irene cuidou dele com carinho e ele voltou a ficar forte.",
+    "texto": "Ele foi ferido por causa da fé. Segundo a tradição, uma cristã chamada Irene cuidou dele e ele ficou forte.",
     "cenario": "noite",
     "fundo": [
      "casa"
@@ -569,7 +569,7 @@ export const HISTORIAS = {
    },
    {
     "titulo": "Ananias ajuda",
-    "texto": "Saulo ficou sem enxergar. Ananias rezou por ele, e Saulo voltou a ver. Foi batizado e nasceu um novo coração.",
+    "texto": "Saulo ficou sem enxergar. Ananias rezou por ele, e Saulo voltou a ver. Foi batizado e ganhou um coração novo.",
     "cenario": "interior",
     "fundo": [
      "casa"
@@ -907,7 +907,7 @@ export const HISTORIAS = {
    },
    {
     "titulo": "O sinal do sol",
-    "texto": "Maria voltou todo dia 13, até outubro. Nesse mês, uma multidão viu o sol brilhar de um modo especial, como sinal de Deus.",
+    "texto": "Maria voltou a cada mês, até outubro. Nesse mês, uma multidão viu o sol brilhar de um modo especial, como sinal de Deus.",
     "cenario": "campo",
     "fundo": [],
     "chao": [
@@ -1162,7 +1162,7 @@ export const HISTORIAS = {
   "cenas": [
    {
     "titulo": "Escolhida por Deus",
-    "texto": "Deus escolheu Maria para ser a mãe de Jesus. Por isso, desde o primeiro instante de sua vida, ela foi preservada do pecado.",
+    "texto": "Deus escolheu Maria para ser a mãe de Jesus. Por isso, desde que foi concebida, ela foi preservada do pecado.",
     "cenario": "gloria",
     "fundo": [],
     "chao": [
@@ -1327,7 +1327,7 @@ export const HISTORIAS = {
    },
    {
     "titulo": "Agradecimento",
-    "texto": "A vitória foi atribuída à oração do Rosário. O Papa criou uma festa de Nossa Senhora do Rosário, em 7 de outubro.",
+    "texto": "A vitória foi atribuída à oração do Rosário. Mais tarde, a Igreja passou a celebrar Nossa Senhora do Rosário em 7 de outubro.",
     "cenario": "cidade",
     "fundo": [
      "igreja"
